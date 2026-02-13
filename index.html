@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine? 💕</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+overflow-x:hidden;
+background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.hearts-background{
+position:fixed;
+top:0;left:0;width:100%;height:100%;
+pointer-events:none;overflow:hidden;z-index:1;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float-up 8s linear infinite;
+opacity:0;
+}
+
+@keyframes float-up{
+0%{transform:translateY(100vh) rotate(0deg);opacity:0;}
+10%{opacity:0.8;}
+90%{opacity:0.8;}
+100%{transform:translateY(-100px) rotate(360deg);opacity:0;}
+}
+
+.container{
+position:relative;
+z-index:2;
+text-align:center;
+padding:40px;
+max-width:900px;
+width:90%;
+}
+
+.card{
+background:rgba(255,255,255,0.95);
+border-radius:30px;
+padding:60px 40px;
+box-shadow:0 20px 60px rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+animation:slideIn 1s ease-out;
+}
+
+@keyframes slideIn{
+from{opacity:0;transform:translateY(-50px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+font-size:3em;
+margin-bottom:20px;
+background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+background-clip:text;
+}
+
+.message{
+font-size:1.3em;
+color:#333;
+margin:30px 0;
+line-height:1.6;
+}
+
+.buttons{
+margin-top:40px;
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+button{
+padding:18px 40px;
+font-size:1.2em;
+border:none;
+border-radius:50px;
+cursor:pointer;
+transition:all 0.3s ease;
+font-weight:bold;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.yes-btn{
+background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
+color:white;
+}
+
+.yes-btn:hover{transform:scale(1.1);}
+
+.no-btn{background:#e0e0e0;color:#666;position:relative;}
+
+.celebration,.gift-selection,.love-letter{display:none;}
+
+.big-heart{
+font-size:5em;
+animation:heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat{
+0%,100%{transform:scale(1);}
+25%{transform:scale(1.1);}
+50%{transform:scale(1);}
+}
+
+.gifts-container{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.gift-box{
+width:200px;height:200px;
+background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
+border-radius:20px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+transition:all 0.4s ease;
+color:white;
+font-weight:bold;
+}
+
+.gift-box:hover{transform:translateY(-10px) scale(1.05);}
+
+.love-letter{
+max-height:70vh;
+overflow-y:auto;
+padding:20px;
+text-align:left;
+}
+
+.heart-divider{
+text-align:center;
+font-size:2em;
+margin:25px 0;
+}
+
+.promises{
+background:linear-gradient(135deg,#fff5f7 0%,#ffe5ec 100%);
+padding:25px;
+border-radius:15px;
+margin:25px 0;
+border-left:5px solid #f5576c;
+}
+
+.promises ul{list-style:none;padding-left:0;}
+
+.promises li{
+margin:10px 0;
+padding-left:30px;
+position:relative;
+}
+
+.promises li::before{
+content:"💖";
+position:absolute;
+left:0;
+}
+
+.back-btn{
+margin-top:30px;
+padding:15px 35px;
+background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+color:white;
+border:none;
+border-radius:50px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts-background" id="hearts"></div>
+
+<div class="container">
+<div class="card">
+
+<div id="question">
+<h1>Hey Bhanvi 💕</h1>
+<div class="message">
+I've been wanting to ask you something special...<br><br>
+Will you be my Valentine?
+</div>
+<div class="buttons">
+<button class="yes-btn" onclick="sayYes()">Yes! 💖</button>
+<button class="no-btn" id="noBtn" onclick="moveButton()">No</button>
+</div>
+</div>
+
+<div class="celebration" id="celebration">
+<div class="big-heart">💖</div>
+<h2>Yay Bhanvi! 🎉</h2>
+<p>You just made my day.</p>
+<button class="yes-btn" onclick="showGifts()" style="margin-top:30px;">Continue 💝</button>
+</div>
+
+<div class="gift-selection" id="giftSelection">
+<h2>Choose Your Gift 🎁</h2>
+<div class="gifts-container">
+<div class="gift-box" onclick="openLetter()">🎁 Gift</div>
+<div class="gift-box" onclick="openLetter()">🎁 Gift</div>
+<div class="gift-box" onclick="openLetter()">🎁 Gift</div>
+</div>
+</div>
+
+<div class="love-letter" id="loveLetter">
+
+<p><strong>Dear Bhanvi,</strong></p>
+
+<p>I don’t know the exact moment when things started feeling different with you, but somewhere between our conversations and the random little laughs, I realized this isn’t just about feelings. It’s about us. About what we could build together.</p>
+
+<div class="heart-divider">💕</div>
+
+<p>I admire your mindset, your ambition, and the way you carry yourself. Being around you doesn’t just make me happy — it makes me better. You inspire growth in me without even trying.</p>
+
+<p>When I think about the future, I imagine more than cute moments. I imagine us working toward our goals, supporting each other’s dreams, celebrating wins, handling challenges, and growing side by side.</p>
+
+<div class="heart-divider">💖</div>
+
+<div class="promises">
+<strong>What I Promise You, Bhanvi:</strong>
+<ul>
+<li>To respect your dreams and individuality</li>
+<li>To support your ambitions like they’re my own</li>
+<li>To communicate honestly</li>
+<li>To grow with you, not just for you</li>
+<li>To choose us every single day</li>
+<li>To build something real and meaningful</li>
+</ul>
+</div>
+
+<p>This isn’t just about Valentine’s Day. It’s about whether we take a step forward together and create something intentional — something strong.</p>
+
+<div class="heart-divider">💗</div>
+
+<p>Bhanvi, I don’t just want to like you. I want to stand beside you — through growth, success, challenges, and everything in between.</p>
+
+<p style="text-align:center;margin-top:30px;"><strong>With you, for the journey ahead 💕<br>Your Valentine</strong></p>
+
+<button class="back-btn" onclick="location.reload()">💖 Start Over</button>
+
+</div>
+
+</div>
+</div>
+
+<script>
+const heartsContainer=document.getElementById('hearts');
+const heartEmojis=['❤️','💕','💖','💗','💝','💓'];
+
+function createHeart(){
+const heart=document.createElement('div');
+heart.className='heart';
+heart.textContent=heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+heart.style.left=Math.random()*100+'%';
+heart.style.animationDelay=Math.random()*5+'s';
+heart.style.fontSize=(Math.random()*20+15)+'px';
+heartsContainer.appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,300);
+
+let noClickCount=0;
+function moveButton(){
+const btn=document.getElementById('noBtn');
+noClickCount++;
+if(noClickCount>=3){
+btn.textContent="Fine, click Yes 😊";
+return;
+}
+btn.style.position='absolute';
+btn.style.left=Math.random()*200+'px';
+btn.style.top=Math.random()*100+'px';
+}
+
+function sayYes(){
+document.getElementById('question').style.display='none';
+document.getElementById('celebration').style.display='block';
+}
+
+function showGifts(){
+document.getElementById('celebration').style.display='none';
+document.getElementById('giftSelection').style.display='block';
+}
+
+function openLetter(){
+document.getElementById('giftSelection').style.display='none';
+document.getElementById('loveLetter').style.display='block';
+}
+</script>
+
+</body>
+</html>
